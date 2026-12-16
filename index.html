@@ -16,7 +16,6 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-slate-950">
 
-  <!-- Cabeçalho Responsivo (Zero Estouro em Telas Pequenas) -->
   <header class="border-b border-slate-800 bg-slate-900/85 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
       <a href="#" class="flex items-center gap-2.5 min-w-0">
@@ -45,41 +44,44 @@
         <i class="fa-solid fa-cart-shopping"></i><span>Aplicativo Gratuito • Salva Localmente no Navegador</span>
       </div>
       <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-2.5">Comparador de Preços de Mercado</h1>
-      <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Cadastre os itens da sua compra, informe os preços em até <strong>3 mercados</strong> e gere a lista inteligente indicando onde cada produto está mais barato.</p>
+      <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Cadastre os itens da sua compra, informe os preços unitários em até <strong>3 mercados</strong> e gere a lista inteligente indicando onde cada produto está mais barato.</p>
     </div>
 
     <!-- 1. Nomes dos 3 Mercados -->
     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg">
       <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3"><i class="fa-solid fa-store mr-1.5"></i>1. Nomes dos 3 Mercados</h2>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
-        <input type="text" id="nomeMercado1" value="Mercado 1" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
-        <input type="text" id="nomeMercado2" value="Mercado 2" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
-        <input type="text" id="nomeMercado3" value="Mercado 3" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+        <input type="text" id="nomeMercado1" value="Mercado 1" aria-label="Nome do Mercado 1" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+        <input type="text" id="nomeMercado2" value="Mercado 2" aria-label="Nome do Mercado 2" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+        <input type="text" id="nomeMercado3" value="Mercado 3" aria-label="Nome do Mercado 3" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
       </div>
     </div>
 
     <!-- 2. Adicionar / Editar Produto -->
     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg">
-      <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
         <h2 id="formTituloProduto" class="text-xs font-bold uppercase tracking-wider text-emerald-400"><i class="fa-solid fa-plus-circle mr-1.5"></i>2. Adicionar Produto</h2>
-        <button type="button" id="btnCancelarEdicao" onclick="cancelarEdicaoMercado()" class="hidden text-[11px] text-amber-400 hover:underline cursor-pointer">Cancelar edição</button>
+        <div class="flex items-center gap-3">
+          <span class="text-[11px] text-slate-400">Informe o <strong>preço unitário</strong> (deixe vazio onde não cotou)</span>
+          <button type="button" id="btnCancelarEdicao" onclick="cancelarEdicaoMercado()" class="hidden text-[11px] text-amber-400 hover:underline cursor-pointer">Cancelar edição</button>
+        </div>
       </div>
       <form onsubmit="adicionarProdutoMercado(event)" class="space-y-3.5">
         <input type="hidden" id="editItemId" value="" />
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div class="sm:col-span-3">
-            <label class="block text-[11px] text-slate-400 mb-1">Produto / Marca</label>
-            <input type="text" id="prodNome" required placeholder="Ex.: Arroz 5kg, Café 500g, Leite Integral..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+            <label for="prodNome" class="block text-[11px] text-slate-300 mb-1">Produto / Marca / Embalagem</label>
+            <input type="text" id="prodNome" required placeholder="Ex.: Arroz 5kg, Café 500g, Leite 1L..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
           </div>
           <div>
-            <label class="block text-[11px] text-slate-400 mb-1">Qtd</label>
-            <input type="number" id="prodQtd" min="1" step="1" value="1" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+            <label for="prodQtd" class="block text-[11px] text-slate-300 mb-1">Quantidade</label>
+            <input type="number" id="prodQtd" min="1" step="1" value="1" inputmode="numeric" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div><label id="lblPreco1" class="block text-[11px] text-slate-400 mb-1">Preço em Mercado 1 (R$)</label><input type="number" id="prodPreco1" min="0" step="0.01" placeholder="0,00" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
-          <div><label id="lblPreco2" class="block text-[11px] text-slate-400 mb-1">Preço em Mercado 2 (R$)</label><input type="number" id="prodPreco2" min="0" step="0.01" placeholder="0,00" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
-          <div><label id="lblPreco3" class="block text-[11px] text-slate-400 mb-1">Preço em Mercado 3 (R$)</label><input type="number" id="prodPreco3" min="0" step="0.01" placeholder="0,00" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
+          <div><label for="prodPreco1" id="lblPreco1" class="block text-[11px] text-slate-300 mb-1">Preço em Mercado 1 (R$)</label><input type="number" id="prodPreco1" min="0.01" step="0.01" inputmode="decimal" placeholder="Não cotado" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
+          <div><label for="prodPreco2" id="lblPreco2" class="block text-[11px] text-slate-300 mb-1">Preço em Mercado 2 (R$)</label><input type="number" id="prodPreco2" min="0.01" step="0.01" inputmode="decimal" placeholder="Não cotado" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
+          <div><label for="prodPreco3" id="lblPreco3" class="block text-[11px] text-slate-300 mb-1">Preço em Mercado 3 (R$)</label><input type="number" id="prodPreco3" min="0.01" step="0.01" inputmode="decimal" placeholder="Não cotado" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
         </div>
         <div class="flex justify-end">
           <button type="submit" id="btnSubmitProduto" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition cursor-pointer"><i class="fa-solid fa-plus mr-1"></i>Incluir Produto</button>
@@ -160,18 +162,24 @@
                <span>•</span>
                <button type="button" onclick="openLegalModal('privacidade')" class="hover:text-amber-300 cursor-pointer">Privacidade</button>
                <span>•</span>
-               <button type="button" onclick="openLegalModal('cookies')" class="hover:text-amber-300 cursor-pointer">Cookies</button>
+               <button type="button" onclick="openLegalModal('cookies')" class="hover:text-amber-300 cursor-pointer">Armazenamento Local</button>
              </div>
            </div>
          </div>
        </footer>
 
+  <!-- Toast discreto de confirmação -->
+  <div id="toast-mercado" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 hidden items-center gap-2 bg-slate-900 border border-emerald-500/50 text-emerald-300 text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-mercado-msg">Operação concluída</span>
+  </div>
+
   <!-- Modal Jurídico -->
-  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+  <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
     <div class="w-full max-w-xl max-h-[85vh] flex flex-col bg-slate-900 border border-amber-500/35 rounded-2xl shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
         <h3 id="legal-modal-title" class="font-bold text-base text-white">Informação Legal</h3>
-        <button type="button" onclick="closeLegalModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white cursor-pointer">✕</button>
+        <button type="button" onclick="closeLegalModal()" aria-label="Fechar janela" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white cursor-pointer">✕</button>
       </div>
       <div id="legal-modal-body" class="p-5 overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
       <div class="px-5 py-3 border-t border-slate-800 flex justify-end">
@@ -184,6 +192,18 @@
     const STORAGE_KEY_MERCADOS = 'jm_comparador_mercados_nomes_v1';
     const STORAGE_KEY_ITENS = 'jm_comparador_mercados_itens_v1';
     let textoCompartilhamentoMercado = '';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-mercado');
+      const txt = document.getElementById('toast-mercado-msg');
+      if (!el || !txt) return;
+      txt.innerText = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 2800);
+    }
 
     function obterNomesMercados() {
       return [
@@ -202,34 +222,44 @@
       document.getElementById('thMercado3').innerText = m3;
     }
     function salvarNomesMercados() {
-      localStorage.setItem(STORAGE_KEY_MERCADOS, JSON.stringify(obterNomesMercados()));
+      try { localStorage.setItem(STORAGE_KEY_MERCADOS, JSON.stringify(obterNomesMercados())); } catch {}
       atualizarRotulosMercados();
     }
     function carregarItensMercado() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY_ITENS) || '[]'); } catch { return []; }
     }
     function salvarItensMercado(itens) {
-      localStorage.setItem(STORAGE_KEY_ITENS, JSON.stringify(itens));
+      try { localStorage.setItem(STORAGE_KEY_ITENS, JSON.stringify(itens)); } catch { alert('Não foi possível salvar no armazenamento local deste navegador.'); }
       renderizarTabelaMercado();
     }
     function formatarBRL(v) {
       return (!v || isNaN(v) || v <= 0) ? '—' : v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+    function parseValidPrice(raw) {
+      if (raw === '' || raw === null || raw === undefined) return 0;
+      const val = parseFloat(String(raw).replace(',', '.'));
+      return (!isNaN(val) && val > 0) ? Math.round(val * 100) / 100 : 0;
     }
     function adicionarProdutoMercado(e) {
       e.preventDefault();
       const editId = document.getElementById('editItemId').value;
       const nome = document.getElementById('prodNome').value.trim();
       const qtd = Math.max(1, parseInt(document.getElementById('prodQtd').value, 10) || 1);
-      const p1 = parseFloat(document.getElementById('prodPreco1').value) || 0;
-      const p2 = parseFloat(document.getElementById('prodPreco2').value) || 0;
-      const p3 = parseFloat(document.getElementById('prodPreco3').value) || 0;
-      if (!nome || (p1 <= 0 && p2 <= 0 && p3 <= 0)) { alert('Informe o produto e pelo menos 1 preço.'); return; }
+      const p1 = parseValidPrice(document.getElementById('prodPreco1').value);
+      const p2 = parseValidPrice(document.getElementById('prodPreco2').value);
+      const p3 = parseValidPrice(document.getElementById('prodPreco3').value);
+      if (!nome || (p1 <= 0 && p2 <= 0 && p3 <= 0)) {
+        alert('Informe o nome do produto e pelo menos um preço maior que R$ 0,00.');
+        return;
+      }
       let itens = carregarItensMercado();
       if (editId) {
         itens = itens.map(it => String(it.id) === String(editId) ? { ...it, nome, qtd, precos: [p1, p2, p3] } : it);
         cancelarEdicaoMercado();
+        showToast('Produto atualizado com sucesso');
       } else {
         itens.push({ id: Date.now(), nome, qtd, precos: [p1, p2, p3] });
+        showToast('Produto adicionado à lista');
       }
       salvarItensMercado(itens);
       ['prodNome', 'prodPreco1', 'prodPreco2', 'prodPreco3'].forEach(id => document.getElementById(id).value = '');
@@ -242,9 +272,9 @@
       document.getElementById('editItemId').value = item.id;
       document.getElementById('prodNome').value = item.nome;
       document.getElementById('prodQtd').value = item.qtd;
-      document.getElementById('prodPreco1').value = item.precos[0] || '';
-      document.getElementById('prodPreco2').value = item.precos[1] || '';
-      document.getElementById('prodPreco3').value = item.precos[2] || '';
+      document.getElementById('prodPreco1').value = item.precos[0] > 0 ? item.precos[0] : '';
+      document.getElementById('prodPreco2').value = item.precos[1] > 0 ? item.precos[1] : '';
+      document.getElementById('prodPreco3').value = item.precos[2] > 0 ? item.precos[2] : '';
       document.getElementById('formTituloProduto').innerHTML = '<i class="fa-solid fa-pen mr-1.5"></i>Editando Produto';
       document.getElementById('btnSubmitProduto').innerHTML = '<i class="fa-solid fa-check mr-1"></i>Salvar Alteração';
       document.getElementById('btnCancelarEdicao').classList.remove('hidden');
@@ -261,73 +291,122 @@
     function removerItemMercado(id) {
       salvarItensMercado(carregarItensMercado().filter(i => i.id !== id));
       document.getElementById('resultadoMelhorLista').classList.add('hidden');
+      showToast('Item removido');
     }
     function limparListaMercado() {
-      if (!confirm('Apagar todos os produtos cadastrados?')) return;
+      const itens = carregarItensMercado();
+      if (!itens.length) return;
+      if (!confirm('Tem certeza que deseja apagar todos os produtos cadastrados?')) return;
       localStorage.removeItem(STORAGE_KEY_ITENS);
       renderizarTabelaMercado();
       document.getElementById('resultadoMelhorLista').classList.add('hidden');
+      showToast('Lista limpa');
     }
     function renderizarTabelaMercado() {
       const tbody = document.getElementById('tabelaProdutosMercado');
       const itens = carregarItensMercado();
       document.getElementById('totalItensMercado').innerText = itens.length;
-      if (!itens.length) { tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-500">Nenhum produto cadastrado ainda.</td></tr>'; return; }
+      if (!itens.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-500">Nenhum produto cadastrado ainda.</td></tr>';
+        return;
+      }
       tbody.innerHTML = itens.map(item => {
         const validos = item.precos.filter(p => p > 0);
         const menor = validos.length ? Math.min(...validos) : 0;
-        const cels = item.precos.map(p => `<td class="py-2 px-2 text-right ${(p > 0 && p === menor && validos.length > 1) ? 'text-emerald-400 font-bold' : 'text-slate-300'}">${formatarBRL(p)}</td>`).join('');
-        return `<tr class="hover:bg-slate-800/40"><td class="py-2 px-2 font-medium text-white">${item.nome}</td><td class="py-2 px-2 text-center text-slate-400">${item.qtd}x</td>${cels}<td class="py-2 px-2 text-center whitespace-nowrap space-x-2"><button type="button" onclick="editarItemMercado(${item.id})" title="Editar" class="text-slate-400 hover:text-amber-400 cursor-pointer"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="removerItemMercado(${item.id})" title="Excluir" class="text-slate-500 hover:text-rose-400 cursor-pointer"><i class="fa-solid fa-xmark"></i></button></td></tr>`;
+        const qtdEmpates = validos.filter(p => p === menor).length;
+        const cels = item.precos.map(p => {
+          const isBest = (p > 0 && p === menor && validos.length > 1);
+          const badge = isBest
+            ? `<span class="ml-1 inline-block text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${qtdEmpates > 1 ? 'Empate' : 'Menor'}</span>`
+            : '';
+          return `<td class="py-2 px-2 text-right whitespace-nowrap ${isBest ? 'text-emerald-400 font-bold' : 'text-slate-300'}">${formatarBRL(p)}${badge}</td>`;
+        }).join('');
+        return `<tr class="hover:bg-slate-800/40"><td class="py-2 px-2 font-medium text-white">${item.nome}</td><td class="py-2 px-2 text-center text-slate-400">${item.qtd}x</td>${cels}<td class="py-2 px-2 text-center whitespace-nowrap space-x-2"><button type="button" onclick="editarItemMercado(${item.id})" aria-label="Editar ${item.nome}" title="Editar" class="text-slate-400 hover:text-amber-400 cursor-pointer"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="removerItemMercado(${item.id})" aria-label="Excluir ${item.nome}" title="Excluir" class="text-slate-500 hover:text-rose-400 cursor-pointer"><i class="fa-solid fa-xmark"></i></button></td></tr>`;
       }).join('');
     }
     function gerarListaMelhoresPrecos() {
       const itens = carregarItensMercado();
-      if (!itens.length) { alert('Cadastre pelo menos um produto.'); return; }
+      if (!itens.length) { alert('Cadastre pelo menos um produto para comparar.'); return; }
       const mercados = obterNomesMercados();
       const grupos = { 0: [], 1: [], 2: [] };
+      const totaisPorMercado = [0, 0, 0];
+      const cotadosPorMercado = [0, 0, 0];
       let totalOtimizado = 0, totalMaisCaro = 0;
+
       itens.forEach(item => {
         let melhorIdx = -1, menorPreco = Infinity, maiorPreco = 0;
         item.precos.forEach((p, idx) => {
-          if (p > 0) { if (p < menorPreco) { menorPreco = p; melhorIdx = idx; } if (p > maiorPreco) maiorPreco = p; }
+          if (p > 0) {
+            totaisPorMercado[idx] += p * item.qtd;
+            cotadosPorMercado[idx] += 1;
+            if (p < menorPreco) { menorPreco = p; melhorIdx = idx; }
+            if (p > maiorPreco) maiorPreco = p;
+          }
         });
         if (melhorIdx !== -1) {
           const subtotal = menorPreco * item.qtd;
           totalOtimizado += subtotal;
           totalMaisCaro += (maiorPreco * item.qtd);
-          grupos[melhorIdx].push({ nome: item.nome, qtd: item.qtd, unitario: menorPreco, subtotal });
+          const empates = item.precos
+            .map((p, idx) => (p === menorPreco && idx !== melhorIdx) ? mercados[idx] : null)
+            .filter(Boolean);
+          grupos[melhorIdx].push({ nome: item.nome, qtd: item.qtd, unitario: menorPreco, subtotal, empates });
         }
       });
+
       const economia = Math.max(0, totalMaisCaro - totalOtimizado);
+      const mercadosUsados = [0, 1, 2].filter(idx => grupos[idx].length > 0).length;
       let htmlRes = '', linhasZap = ['🛒 *LISTA INTELIGENTE DE SUPERMERCADO*'];
+
       [0, 1, 2].forEach(idx => {
         const listaM = grupos[idx];
         if (!listaM.length) return;
         const subM = listaM.reduce((a, x) => a + x.subtotal, 0);
         linhasZap.push('', `🏪 *${mercados[idx].toUpperCase()}* (${formatarBRL(subM)})`);
         const itensHtml = listaM.map(x => {
+          const empateTag = x.empates.length ? ` <span class="text-[10px] text-amber-300">(mesmo preço em ${x.empates.join(', ')})</span>` : '';
           linhasZap.push(`• ${x.qtd}x ${x.nome} — ${formatarBRL(x.unitario)} un. (${formatarBRL(x.subtotal)})`);
-          return `<li class="flex justify-between py-1.5 border-b border-slate-800/60 last:border-none"><span class="text-slate-200"><strong>${x.qtd}x</strong> ${x.nome}</span><span class="text-emerald-400 font-semibold">${formatarBRL(x.unitario)} un. (${formatarBRL(x.subtotal)})</span></li>`;
+          return `<li class="flex flex-wrap justify-between gap-2 py-1.5 border-b border-slate-800/60 last:border-none"><span class="text-slate-200"><strong>${x.qtd}x</strong> ${x.nome}${empateTag}</span><span class="text-emerald-400 font-semibold">${formatarBRL(x.unitario)} un. (${formatarBRL(x.subtotal)})</span></li>`;
         }).join('');
         htmlRes += `<div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4"><div class="flex justify-between mb-2"><span class="font-bold text-emerald-400"><i class="fa-solid fa-store mr-1.5"></i>${mercados[idx]}</span><span class="text-xs font-bold text-emerald-300">Subtotal: ${formatarBRL(subM)}</span></div><ul class="text-xs">${itensHtml}</ul></div>`;
       });
+
+      const resumoMercadosHtml = [0, 1, 2].filter(i => cotadosPorMercado[i] > 0).map(i =>
+        `<div class="bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2 text-xs"><span class="text-slate-400 block truncate">${mercados[i]} (${cotadosPorMercado[i]}/${itens.length} itens)</span><strong class="text-slate-200">${formatarBRL(totaisPorMercado[i])}</strong></div>`
+      ).join('');
+
+      const avisoMulti = mercadosUsados > 1
+        ? `<p class="text-[11px] text-amber-300/90 mt-2"><i class="fa-solid fa-route mr-1"></i>Para atingir a economia máxima estimada, a compra está distribuída entre <strong>${mercadosUsados} mercados</strong> (estimativa baseada nos preços informados, sem considerar deslocamento).</p>`
+        : `<p class="text-[11px] text-slate-400 mt-2">Estimativa calculada com base nos preços unitários informados por você.</p>`;
+
       linhasZap.push('', `💰 *Total Otimizado:* ${formatarBRL(totalOtimizado)}`);
       if (economia > 0) linhasZap.push(`🎉 *Economia Estimada:* ${formatarBRL(economia)}`);
       linhasZap.push('', '📲 https://comparador-mercado-jm.vercel.app');
       textoCompartilhamentoMercado = linhasZap.join('\n');
-      htmlRes += `<div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 flex flex-wrap justify-between gap-3"><div><span class="text-xs text-slate-300 block">Total nos melhores preços:</span><span class="text-xl font-extrabold text-white">${formatarBRL(totalOtimizado)}</span></div>${economia > 0 ? `<div class="text-right"><span class="text-xs text-emerald-300 block">Economia estimada:</span><span class="text-lg font-extrabold text-emerald-400">-${formatarBRL(economia)}</span></div>` : ''}</div>`;
+
+      htmlRes += `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">${resumoMercadosHtml}</div>
+        <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4">
+          <div class="flex flex-wrap justify-between gap-3">
+            <div><span class="text-xs text-slate-300 block">Total nos melhores preços:</span><span class="text-xl font-extrabold text-white">${formatarBRL(totalOtimizado)}</span></div>
+            ${economia > 0 ? `<div class="text-right"><span class="text-xs text-emerald-300 block">Economia estimada vs. maior preço:</span><span class="text-lg font-extrabold text-emerald-400">-${formatarBRL(economia)}</span></div>` : ''}
+          </div>
+          ${avisoMulti}
+        </div>`;
+
       document.getElementById('conteudoListaOtimizada').innerHTML = htmlRes;
       document.getElementById('resultadoMelhorLista').classList.remove('hidden');
       document.getElementById('resultadoMelhorLista').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
     function copiarListaMercado() {
-      if (textoCompartilhamentoMercado) navigator.clipboard.writeText(textoCompartilhamentoMercado).then(() => alert('✅ Lista copiada!'));
+      if (textoCompartilhamentoMercado) navigator.clipboard.writeText(textoCompartilhamentoMercado).then(() => showToast('Lista copiada para a área de transferência'));
     }
     async function compartilharListaWhatsApp() {
       if (!textoCompartilhamentoMercado) return;
       if (navigator.share) {
         try {
           await navigator.share({ title: 'Lista Inteligente de Supermercado', text: textoCompartilhamentoMercado });
+          showToast('Lista compartilhada');
           return;
         } catch (e) { if (e && e.name === 'AbortError') return; }
       }
@@ -336,6 +415,7 @@
     function exportarBackupMercado() {
       const payload = {
         app: 'Comparador-Mercado',
+        version: 1,
         exportedAt: new Date().toISOString(),
         mercados: obterNomesMercados(),
         itens: carregarItensMercado()
@@ -347,6 +427,7 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
+      showToast('Backup JSON exportado');
     }
     function importarBackupMercado(e) {
       const file = e.target.files && e.target.files[0];
@@ -356,6 +437,11 @@
         try {
           const data = JSON.parse(ev.target.result);
           if (!data || data.app !== 'Comparador-Mercado' || !Array.isArray(data.itens)) throw new Error();
+          const atuais = carregarItensMercado();
+          if (atuais.length > 0 && !confirm('Isso substituirá os produtos atuais pelos do arquivo de backup. Deseja continuar?')) {
+            e.target.value = '';
+            return;
+          }
           if (Array.isArray(data.mercados) && data.mercados.length === 3) {
             localStorage.setItem(STORAGE_KEY_MERCADOS, JSON.stringify(data.mercados));
             document.getElementById('nomeMercado1').value = data.mercados[0];
@@ -364,19 +450,32 @@
             atualizarRotulosMercados();
           }
           salvarItensMercado(data.itens);
-          alert('✅ Backup restaurado com sucesso!');
+          document.getElementById('resultadoMelhorLista').classList.add('hidden');
+          showToast('Backup restaurado com sucesso');
         } catch {
-          alert('❌ Arquivo inválido. Selecione um backup oficial do Comparador de Mercado (.json).');
+          alert('❌ Arquivo inválido ou incompatível. Selecione um backup oficial do Comparador de Mercado (.json).');
         } finally { e.target.value = ''; }
       };
       reader.readAsText(file);
     }
 
     const legalDocs = {
-      lgpd: { title: 'Conformidade com a LGPD', body: '<p>Esta aplicação foi desenvolvida por <strong>João Marcos</strong> sob o princípio de minimização de dados, armazenando os itens e preços exclusivamente no navegador do usuário, sem coleta cadastral ou envio de dados pessoais para servidores externos.</p>' },
-      termos: { title: 'Termos de Uso', body: '<p>O <strong>Comparador de Preços de Mercado</strong> é um utilitário gratuito de organização pessoal. Os valores informados são de responsabilidade do usuário. Código e interface protegidos por direitos autorais de <strong>João Marcos</strong>.</p>' },
-      privacidade: { title: 'Política de Privacidade', body: '<p>Não exigimos cadastro, login, senha ou acesso a dados sensíveis. Todas as listas criadas permanecem armazenadas localmente no navegador deste dispositivo.</p>' },
-      cookies: { title: 'Armazenamento Local e Cookies', body: '<p>Utilizamos o armazenamento local (<code>localStorage</code>) do navegador exclusivamente para preservar seus mercados e itens cadastrados entre visitas.</p>' }
+      lgpd: {
+        title: 'Conformidade com a LGPD',
+        body: '<p>Esta aplicação foi desenvolvida por <strong>João Marcos</strong> sob o princípio da minimização de dados. As listas de compras, nomes de mercados e preços informados permanecem armazenados exclusivamente no navegador do seu dispositivo, sem envio a banco de dados centralizado.</p><p>Para dúvidas relacionadas à privacidade, entre em contato pelo e-mail <strong>tecnologias@sisttech.com.br</strong>.</p>'
+      },
+      termos: {
+        title: 'Termos de Uso',
+        body: '<p>O <strong>Comparador de Preços de Mercado</strong> é um utilitário gratuito de organização pessoal. Os preços e quantidades são inseridos manualmente pelo usuário e os cálculos representam estimativas de apoio à decisão.</p><p>Código e interface protegidos por direitos autorais de <strong>João Marcos</strong>.</p>'
+      },
+      privacidade: {
+        title: 'Política de Privacidade',
+        body: '<p>Não exigimos cadastro, login, senha ou coleta de dados pessoais identificáveis. As listas criadas ficam salvas localmente no navegador deste dispositivo.</p><p>A infraestrutura de hospedagem estática (Vercel) pode registrar logs técnicos padrão de acesso (como endereço IP e cabeçalhos HTTP) estritamente para segurança e entrega da página.</p>'
+      },
+      cookies: {
+        title: 'Armazenamento Local e Cookies',
+        body: '<p>Este aplicativo utiliza o <strong>armazenamento local (<code>localStorage</code>)</strong> do navegador exclusivamente para preservar seus mercados e itens cadastrados entre visitas, sem uso de cookies próprios de rastreamento ou publicidade.</p><p><strong>Importante:</strong> como os dados ficam no navegador deste dispositivo, limpar os dados do site ou trocar de aparelho apagará a lista local — utilize o botão <strong>Salvar Backup</strong> regularmente para manter uma cópia de segurança em arquivo <code>.json</code>.</p>'
+      }
     };
     function openLegalModal(k) {
       const d = legalDocs[k]; if (!d) return;
@@ -401,20 +500,6 @@
       } catch {}
       atualizarRotulosMercados();
       renderizarTabelaMercado();
-      const contadorEl = document.getElementById('contador-visitas');
-      if (contadorEl) {
-        const flag = 'ltg_unico_comparador_mercado_v1', cache = 'ltg_unico_comparador_mercado_v1_val';
-        const ja = localStorage.getItem(flag) === '1';
-        contadorEl.innerText = parseInt(localStorage.getItem(cache) || '1', 10).toLocaleString('pt-BR');
-        fetch(`https://api.counterapi.dev/v1/joaomarcos-apps/ltg-comparador-mercado-2026/${ja ? '' : 'up'}`)
-          .then(r => r.json()).then(d => {
-            if (d && typeof d.count === 'number' && d.count > 0) {
-              contadorEl.innerText = d.count.toLocaleString('pt-BR');
-              localStorage.setItem(cache, String(d.count));
-              if (!ja) localStorage.setItem(flag, '1');
-            }
-          }).catch(() => {});
-      }
     });
   </script>
 
