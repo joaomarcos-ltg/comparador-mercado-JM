@@ -103,9 +103,9 @@
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div><label for="prodPreco1" id="lblPreco1" class="block text-[11px] text-slate-300 mb-1">Preço em Mercado 1 (R$)</label><input type="number" id="prodPreco1" min="0.01" step="0.01" inputmode="decimal" placeholder="Não cotado" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
-          <div><label for="prodPreco2" id="lblPreco2" class="block text-[11px] text-slate-300 mb-1">Preço em Mercado 2 (R$)</label><input type="number" id="prodPreco2" min="0.01" step="0.01" inputmode="decimal" placeholder="Não cotado" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
-          <div><label for="prodPreco3" id="lblPreco3" class="block text-[11px] text-slate-300 mb-1">Preço em Mercado 3 (R$)</label><input type="number" id="prodPreco3" min="0.01" step="0.01" inputmode="decimal" placeholder="Não cotado" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
+          <div><label for="prodPreco1" id="lblPreco1" class="block text-[11px] text-slate-300 mb-1">Preço em Mercado 1 (R$)</label><input type="text" id="prodPreco1" inputmode="decimal" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9.,]/g,'')" placeholder="Não cotado" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
+          <div><label for="prodPreco2" id="lblPreco2" class="block text-[11px] text-slate-300 mb-1">Preço em Mercado 2 (R$)</label><input type="text" id="prodPreco2" inputmode="decimal" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9.,]/g,'')" placeholder="Não cotado" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
+          <div><label for="prodPreco3" id="lblPreco3" class="block text-[11px] text-slate-300 mb-1">Preço em Mercado 3 (R$)</label><input type="text" id="prodPreco3" inputmode="decimal" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9.,]/g,'')" placeholder="Não cotado" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
         </div>
         <div class="flex justify-end">
           <button type="submit" id="btnSubmitProduto" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition cursor-pointer"><i class="fa-solid fa-plus mr-1"></i>Incluir Produto</button>
@@ -330,7 +330,13 @@
     }
     function parseValidPrice(raw) {
       if (raw === '' || raw === null || raw === undefined) return 0;
-      const val = parseFloat(String(raw).replace(',', '.'));
+      let str = String(raw).trim();
+      if (str.includes(',') && str.includes('.')) {
+        str = str.replace(/\./g, '').replace(',', '.');
+      } else {
+        str = str.replace(',', '.');
+      }
+      const val = parseFloat(str);
       return (!isNaN(val) && val > 0) ? Math.round(val * 100) / 100 : 0;
     }
     function adicionarProdutoMercado(e) {
@@ -365,9 +371,9 @@
       document.getElementById('editItemId').value = item.id;
       document.getElementById('prodNome').value = item.nome;
       document.getElementById('prodQtd').value = item.qtd;
-      document.getElementById('prodPreco1').value = item.precos[0] > 0 ? item.precos[0] : '';
-      document.getElementById('prodPreco2').value = item.precos[1] > 0 ? item.precos[1] : '';
-      document.getElementById('prodPreco3').value = item.precos[2] > 0 ? item.precos[2] : '';
+      document.getElementById('prodPreco1').value = item.precos[0] > 0 ? item.precos[0].toFixed(2).replace('.', ',') : '';
+      document.getElementById('prodPreco2').value = item.precos[1] > 0 ? item.precos[1].toFixed(2).replace('.', ',') : '';
+      document.getElementById('prodPreco3').value = item.precos[2] > 0 ? item.precos[2].toFixed(2).replace('.', ',') : '';
       document.getElementById('formTituloProduto').innerHTML = '<i class="fa-solid fa-pen mr-1.5"></i>Editando Produto';
       document.getElementById('btnSubmitProduto').innerHTML = '<i class="fa-solid fa-check mr-1"></i>Salvar Alteração';
       document.getElementById('btnCancelarEdicao').classList.remove('hidden');
