@@ -484,7 +484,7 @@
       }).join('');
 
       const avisoMulti = mercadosUsados > 1
-        ? `<p class="text-[11px] text-amber-300/90 mt-2"><i class="fa-solid fa-route mr-1"></i>Para atingir a economia máxima estimada, a compra está distribuída entre <strong>${mercadosUsados} mercados</strong> (estimativa baseada nos preços informados, sem considerar deslocamento).</p>`
+        ? `<p class="text-[11px] text-amber-300/90 mt-2"><i class="fa-solid fa-route mr-1"></i>Compra otimizada distribuída entre <strong>${mercadosUsados} mercados</strong> com base nos preços unitários informados.</p>`
         : `<p class="text-[11px] text-slate-400 mt-2">Estimativa calculada com base nos preços unitários informados por você.</p>`;
 
       linhasZap.push('', `💰 *Total Otimizado:* ${formatarBRL(totalOtimizado)}`);
@@ -498,7 +498,7 @@
 
       htmlRes += `
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">${resumoMercadosHtml}</div>
-        <p class="text-[11px] text-slate-400 px-1">💡 O valor entre parênteses mostra quanto você economiza dividindo a compra nos melhores preços em vez de comprar tudo naquele mercado.</p>
+        <p class="text-[11px] text-slate-400 px-1">💡 O valor entre parênteses mostra quanto você economiza dividindo a compra nos melhores preços em vez de comprar tudo naquele mercado — <strong>assim você avalia na hora se o valor economizado compensa o tempo e o deslocamento entre os supermercados.</strong></p>
         <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs sm:text-sm font-medium text-slate-200">Total nos melhores preços (compra dividida):</span>
