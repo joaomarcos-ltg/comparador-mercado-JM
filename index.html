@@ -13,6 +13,10 @@
     .skiptranslate { display: none !important; }
     font { background-color: transparent !important; box-shadow: none !important; }
   </style>
+<style id="anti-copia-css">
+  body { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
+  input, textarea, select { -webkit-user-select: text; -moz-user-select: text; -ms-user-select: text; user-select: text; }
+</style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-slate-950">
 
@@ -695,5 +699,22 @@
     });
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script id="anti-copia-js">
+  (function () {
+    document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    document.addEventListener('selectstart', function (e) {
+      if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) e.preventDefault();
+    });
+    document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    document.addEventListener('keydown', function (e) {
+      const key = e.key.toLowerCase();
+      const isInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName);
+      if (e.key === 'F12') { e.preventDefault(); return false; }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(key)) { e.preventDefault(); return false; }
+      if ((e.ctrlKey || e.metaKey) && ['u', 's'].includes(key)) { e.preventDefault(); return false; }
+      if ((e.ctrlKey || e.metaKey) && !isInput && ['c', 'x', 'a'].includes(key)) { e.preventDefault(); return false; }
+    });
+  })();
+</script>
 </body>
 </html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Comparador de Preços de Mercado | João Marcos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta name="theme-color" content="#020617" />
+  <style id="ltg-i18n-style">
+    .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+    body { top: 0px !important; overflow-x: hidden; }
+    .skiptranslate { display: none !important; }
+    font { background-color: transparent !important; box-shadow: none !important; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-slate-950">
+
+  <header class="border-b border-slate-800 bg-slate-900/85 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-full border border-amber-500/50 overflow-hidden shrink-0 bg-slate-900 flex items-center justify-center">
+         <img src="jm-whats.jpeg" alt="João Marcos" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+         <span style="display:none;" class="text-xs font-extrabold text-amber-400">JM</span>
+       </div>
+        <div class="min-w-0">
+          <span class="text-sm sm:text-base font-bold text-white tracking-tight block leading-tight truncate">João Marcos</span>
+          <span class="text-[10px] text-amber-400 font-semibold uppercase tracking-wider block truncate">COORDENADOR DE INFRA EM TIC</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-1.5 sm:gap-2 ml-auto shrink-0">
+        <button type="button" onclick="openManualModal()" aria-label="Abrir manual de uso" class="text-xs text-amber-300 hover:text-amber-200 font-semibold border border-amber-500/35 bg-amber-500/10 hover:bg-amber-500/20 px-2.5 sm:px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 shrink-0 transition cursor-pointer">
+         <i class="fa-solid fa-book-open text-[11px]"></i><span class="inline">Manual</span>
+       </button>
+       <div id="ltg-lang-switcher" class="notranslate inline-flex items-center gap-0.5 bg-slate-900/90 border border-slate-700/80 rounded-xl p-1 text-[10px] sm:text-[11px] font-extrabold tracking-wider shrink-0">
+         <button type="button" onclick="ltgSetLang('pt')" id="ltg-lang-pt" class="px-2 py-1 rounded-lg bg-amber-400 text-slate-950 transition cursor-pointer">PT</button>
+         <button type="button" onclick="ltgSetLang('en')" id="ltg-lang-en" class="px-2 py-1 rounded-lg text-slate-300 hover:text-white transition cursor-pointer">EN</button>
+         <button type="button" onclick="ltgSetLang('es')" id="ltg-lang-es" class="px-2 py-1 rounded-lg text-slate-300 hover:text-white transition cursor-pointer">ES</button>
+       </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-4 py-7 sm:py-10 flex-1 w-full space-y-6">
+    <div class="text-center max-w-2xl mx-auto mb-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[11px] sm:text-xs font-semibold mb-3">
+        <i class="fa-solid fa-cart-shopping"></i><span>Aplicativo Gratuito • Salva Localmente no Navegador</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-2.5">Comparador de Preços de Mercado</h1>
+      <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Cadastre os itens da sua compra, informe os preços unitários em até <strong>3 mercados</strong> e gere a lista inteligente indicando onde cada produto está mais barato.</p>
+    </div>
+
+    <!-- 1. Nomes dos 3 Mercados -->
+    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3"><i class="fa-solid fa-store mr-1.5"></i>1. Nomes dos 3 Mercados</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="space-y-1.5">
+          <input type="text" id="nomeMercado1" value="Mercado 1" aria-label="Nome do Mercado 1" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+          <div class="flex items-center gap-1.5">
+            <input type="url" id="linkMercado1" placeholder="Link do encarte/ofertas (opcional)" aria-label="Link de ofertas do Mercado 1" oninput="salvarLinksMercados()" class="w-full bg-slate-950/60 border border-slate-800 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-300 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60">
+            <a id="btnAbrirLink1" href="#" target="_blank" rel="noopener noreferrer" title="Abrir encarte/site" class="hidden shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-[11px] font-semibold"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <input type="text" id="nomeMercado2" value="Mercado 2" aria-label="Nome do Mercado 2" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+          <div class="flex items-center gap-1.5">
+            <input type="url" id="linkMercado2" placeholder="Link do encarte/ofertas (opcional)" aria-label="Link de ofertas do Mercado 2" oninput="salvarLinksMercados()" class="w-full bg-slate-950/60 border border-slate-800 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-300 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60">
+            <a id="btnAbrirLink2" href="#" target="_blank" rel="noopener noreferrer" title="Abrir encarte/site" class="hidden shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-[11px] font-semibold"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <input type="text" id="nomeMercado3" value="Mercado 3" aria-label="Nome do Mercado 3" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+          <div class="flex items-center gap-1.5">
+            <input type="url" id="linkMercado3" placeholder="Link do encarte/ofertas (opcional)" aria-label="Link de ofertas do Mercado 3" oninput="salvarLinksMercados()" class="w-full bg-slate-950/60 border border-slate-800 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-300 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60">
+            <a id="btnAbrirLink3" href="#" target="_blank" rel="noopener noreferrer" title="Abrir encarte/site" class="hidden shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-[11px] font-semibold"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+      <p class="mt-3 text-[11px] text-slate-400 leading-relaxed bg-slate-950/60 border border-slate-800/80 rounded-xl px-3 py-2">
+        💡 <strong class="text-slate-300">Como achar os encartes da sua cidade:</strong> pesquise no Google por <em>"ofertas mercados [sua cidade]"</em> (normalmente aparece o Instagram ou Facebook do mercado com o folheto do dia ou da semana). Copie o link, cole no campo opcional acima e clique no ícone <i class="fa-solid fa-arrow-up-right-from-square text-emerald-400 mx-0.5"></i> que surge ao lado para abrir as ofertas e lançar os preços validados pela data.
+      </p>
+    </div>
+
+    <!-- 2. Adicionar / Editar Produto -->
+    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg">
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+        <h2 id="formTituloProduto" class="text-xs font-bold uppercase tracking-wider text-emerald-400"><i class="fa-solid fa-plus-circle mr-1.5"></i>2. Adicionar Produto</h2>
+        <div class="flex items-center gap-3">
+          <span class="text-[11px] text-slate-400">Informe o <strong>preço unitário</strong> (deixe vazio onde não cotou)</span>
+          <button type="button" id="btnCancelarEdicao" onclick="cancelarEdicaoMercado()" class="hidden text-[11px] text-amber-400 hover:underline cursor-pointer">Cancelar edição</button>
+        </div>
+      </div>
+      <form onsubmit="adicionarProdutoMercado(event)" class="space-y-3.5">
+        <input type="hidden" id="editItemId" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div class="sm:col-span-3">
+            <label for="prodNome" class="block text-[11px] text-slate-300 mb-1">Produto / Marca / Embalagem</label>
+            <input type="text" id="prodNome" required placeholder="Ex.: Arroz 5kg, Café 500g, Leite 1L..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+          </div>
+          <div>
+            <label for="prodQtd" class="block text-[11px] text-slate-300 mb-1">Quantidade</label>
+            <input type="number" id="prodQtd" min="1" step="1" value="1" inputmode="numeric" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div><label for="prodPreco1" id="lblPreco1" class="block text-[11px] text-slate-300 mb-1">Preço em Mercado 1 (R$)</label><input type="text" id="prodPreco1" inputmode="decimal" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9.,]/g,'')" placeholder="Não cotado" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
+          <div><label for="prodPreco2" id="lblPreco2" class="block text-[11px] text-slate-300 mb-1">Preço em Mercado 2 (R$)</label><input type="text" id="prodPreco2" inputmode="decimal" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9.,]/g,'')" placeholder="Não cotado" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
+          <div><label for="prodPreco3" id="lblPreco3" class="block text-[11px] text-slate-300 mb-1">Preço em Mercado 3 (R$)</label><input type="text" id="prodPreco3" inputmode="decimal" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9.,]/g,'')" placeholder="Não cotado" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></div>
+        </div>
+        <div class="flex justify-end">
+          <button type="submit" id="btnSubmitProduto" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition cursor-pointer"><i class="fa-solid fa-plus mr-1"></i>Incluir Produto</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 3. Produtos Cadastrados + Backup/Restaurar -->
+    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">Produtos Cadastrados (<span id="totalItensMercado">0</span>)</h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exportarBackupMercado()" class="text-xs text-slate-300 hover:text-amber-300 border border-slate-700 bg-slate-950 px-3 py-1.5 rounded-xl cursor-pointer">⬇️ Salvar Backup</button>
+          <button type="button" onclick="document.getElementById('inputBackupMercado').click()" class="text-xs text-slate-300 hover:text-amber-300 border border-slate-700 bg-slate-950 px-3 py-1.5 rounded-xl cursor-pointer">⬆️ Restaurar</button>
+          <input type="file" id="inputBackupMercado" accept=".json,application/json" class="hidden" onchange="importarBackupMercado(event)" />
+          <button type="button" onclick="limparListaMercado()" class="text-xs text-rose-400 border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 rounded-xl cursor-pointer">Limpar Tudo</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead><tr class="border-b border-slate-800 text-slate-400"><th class="py-2 px-2">Produto</th><th class="py-2 px-2 text-center">Qtd</th><th id="thMercado1" class="py-2 px-2 text-right">Mercado 1</th><th id="thMercado2" class="py-2 px-2 text-right">Mercado 2</th><th id="thMercado3" class="py-2 px-2 text-right">Mercado 3</th><th class="py-2 px-2 text-center">Ações</th></tr></thead>
+          <tbody id="tabelaProdutosMercado" class="divide-y divide-slate-800/70 text-slate-200"></tbody>
+        </table>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="gerarListaMelhoresPrecos()" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md cursor-pointer"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Gerar Lista dos Melhores Preços</button>
+      </div>
+    </div>
+
+    <!-- 4. Resultado Otimizado -->
+    <div id="resultadoMelhorLista" class="hidden bg-gradient-to-br from-emerald-950/60 via-slate-900 to-slate-900 border border-emerald-500/40 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-3 border-b border-emerald-500/20 pb-4">
+        <h3 class="text-base sm:text-lg font-extrabold text-white">Lista Otimizada — Melhores Preços</h3>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <button type="button" onclick="copiarListaMercado()" class="flex-1 sm:flex-initial bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs px-3.5 py-2.5 rounded-xl border border-slate-700 cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+          <button type="button" onclick="compartilharListaWhatsApp()" class="flex-1 sm:flex-initial bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow cursor-pointer"><i class="fa-brands fa-whatsapp mr-1"></i>Compartilhar</button>
+        </div>
+      </div>
+      <div id="conteudoListaOtimizada" class="space-y-3 text-xs sm:text-sm"></div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950 pt-8 pb-8 px-4 text-xs text-slate-400">
+         <div class="max-w-4xl mx-auto space-y-5">
+           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800/80">
+             <div class="flex items-center gap-3">
+               <img src="jm-whats.jpeg" alt="João Marcos" class="w-11 h-11 rounded-full object-cover border border-amber-500/40 shrink-0" onerror="this.style.display='none'" />
+               <div>
+                 <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400 block">Idealização & Desenvolvimento</span>
+                 <span class="text-base font-extrabold text-white block">João Marcos</span>
+                 <span class="text-xs text-slate-400">Coordenador de Infra em TIC</span>
+               </div>
+             </div>
+             <p class="text-[11px] text-slate-400 bg-slate-900 border border-slate-800 px-3.5 py-2.5 rounded-xl">
+               🔒 Seus produtos e preços ficam salvos localmente no navegador deste dispositivo, sem exigir cadastro ou senha.
+             </p>
+           </div>
+           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+             <a href="https://wa.me/5514998602147?text=Ol%C3%A1%20Jo%C3%A3o%20Marcos!%20Gostei%20muito%20do%20Comparador%20de%20Pre%C3%A7os%20de%20Mercado." target="_blank" rel="noopener noreferrer"
+                class="flex items-center justify-center gap-2 bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-semibold py-3 px-4 rounded-xl transition">
+               <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+               <span>WhatsApp: (14) 99860-2147</span>
+             </a>
+             <a href="mailto:tecnologias@sisttech.com.br"
+                class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 font-semibold py-3 px-4 rounded-xl transition">
+               <i class="fa-solid fa-envelope text-amber-400 text-xs"></i>
+               <span>tecnologias@sisttech.com.br</span>
+             </a>
+           </div>
+           <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+             <span>Desenvolvido por João Marcos • Coordenador de Infra em TIC • 2026</span>
+             <div class="flex flex-wrap items-center justify-center gap-3 font-medium text-slate-400">
+               <button type="button" onclick="openLegalModal('lgpd')" class="text-amber-400 hover:text-amber-300 cursor-pointer">LGPD</button>
+               <span>•</span>
+               <button type="button" onclick="openLegalModal('termos')" class="hover:text-amber-300 cursor-pointer">Termos de Uso</button>
+               <span>•</span>
+               <button type="button" onclick="openLegalModal('privacidade')" class="hover:text-amber-300 cursor-pointer">Privacidade</button>
+               <span>•</span>
+               <button type="button" onclick="openLegalModal('cookies')" class="hover:text-amber-300 cursor-pointer">Armazenamento Local</button>
+             </div>
+           </div>
+         </div>
+       </footer>
+
+  <!-- Toast discreto de confirmação -->
+  <div id="toast-mercado" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 hidden items-center gap-2 bg-slate-900 border border-emerald-500/50 text-emerald-300 text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-mercado-msg">Operação concluída</span>
+  </div>
+
+  <!-- Modal Manual de Uso -->
+  <div id="manual-modal" role="dialog" aria-modal="true" aria-labelledby="manual-modal-title" onclick="if(event.target===this)closeManualModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-3 sm:p-4">
+    <div class="w-full max-w-2xl max-h-[88vh] flex flex-col bg-slate-900 border border-amber-500/35 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xs shrink-0">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <div>
+            <h3 id="manual-modal-title" class="font-bold text-sm sm:text-base text-white leading-tight">Manual Rápido de Uso</h3>
+            <span class="text-[11px] text-slate-400 block">Comparador de Preços de Mercado</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeManualModal()" aria-label="Fechar manual" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+          <h4 class="font-bold text-emerald-400 text-xs uppercase tracking-wider">1. Nomeie os Supermercados</h4>
+          <p class="text-xs text-slate-300">No primeiro bloco, digite o nome de até <strong>3 mercados</strong> que deseja comparar (ex.: Atacadão, São Judas, Mercado Central). Os títulos da tabela e dos campos atualizam automaticamente. Se desejar, pesquise no Google por <em>"ofertas mercados Lins SP"</em> (trocando pela sua cidade), copie o link do Instagram, Facebook ou site oficial do mercado e cole no campo opcional abaixo do nome. Assim que colar, surgirá um botão ao lado para abrir o encarte em outra aba — basta conferir a data de validade da promoção (hoje ou próximo fim de semana) e lançar os preços aqui.</p>
+        </div>
+
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+          <h4 class="font-bold text-emerald-400 text-xs uppercase tracking-wider">2. Cadastre os Produtos e Preços Unitários</h4>
+          <p class="text-xs text-slate-300">Informe o nome/marca, a quantidade que pretende levar e o <strong>preço unitário</strong> em cada mercado. Se algum mercado não tiver o produto ou você não tiver cotado, basta deixar o campo vazio.</p>
+          <p class="text-[11px] text-slate-400">💡 <strong>Dica:</strong> Na tabela abaixo, o sistema destaca em verde com a tag <strong>Menor</strong> (ou <strong>Empate</strong>) onde cada item está mais em conta. Use o ícone de lápis (<i class="fa-solid fa-pen text-[10px]"></i>) para atualizar preços na semana seguinte.</p>
+        </div>
+
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+          <h4 class="font-bold text-amber-400 text-xs uppercase tracking-wider">3. Gere a Lista Inteligente & Compartilhe</h4>
+          <p class="text-xs text-slate-300">Clique em <strong>Gerar Lista dos Melhores Preços</strong> para separar automaticamente o que comprar em cada mercado, ver o subtotal de cada mercado, a diferença de economia em relação a comprar tudo em um único estabelecimento e enviar a lista formatada direto no WhatsApp.</p>
+        </div>
+
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+          <h4 class="font-bold text-sky-400 text-xs uppercase tracking-wider">4. Privacidade & Backup (JSON)</h4>
+          <p class="text-xs text-slate-300">Seus dados ficam salvos <strong>100% no navegador deste dispositivo</strong> (sem login e sem envio para servidores). Para guardar uma cópia de segurança ou transferir sua lista para outro celular, use os botões <strong>Salvar Backup</strong> e <strong>Restaurar</strong>.</p>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-5 py-3 border-t border-slate-800 flex justify-end">
+        <button type="button" onclick="closeManualModal()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer">Entendi, fechar manual</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Jurídico -->
+  <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-xl max-h-[85vh] flex flex-col bg-slate-900 border border-amber-500/35 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 id="legal-modal-title" class="font-bold text-base text-white">Informação Legal</h3>
+        <button type="button" onclick="closeLegalModal()" aria-label="Fechar janela" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <div id="legal-modal-body" class="p-5 overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+      <div class="px-5 py-3 border-t border-slate-800 flex justify-end">
+        <button type="button" onclick="closeLegalModal()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs cursor-pointer">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_MERCADOS = 'jm_comparador_mercados_nomes_v1';
+    const STORAGE_KEY_ITENS = 'jm_comparador_mercados_itens_v1';
+    let textoCompartilhamentoMercado = '';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-mercado');
+      const txt = document.getElementById('toast-mercado-msg');
+      if (!el || !txt) return;
+      txt.innerText = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 2800);
+    }
+
+    function obterNomesMercados() {
+      return [
+        (document.getElementById('nomeMercado1').value || '').trim() || 'Mercado 1',
+        (document.getElementById('nomeMercado2').value || '').trim() || 'Mercado 2',
+        (document.getElementById('nomeMercado3').value || '').trim() || 'Mercado 3'
+      ];
+    }
+    function atualizarRotulosMercados() {
+      const [m1, m2, m3] = obterNomesMercados();
+      document.getElementById('lblPreco1').innerText = `Preço em ${m1} (R$)`;
+      document.getElementById('lblPreco2').innerText = `Preço em ${m2} (R$)`;
+      document.getElementById('lblPreco3').innerText = `Preço em ${m3} (R$)`;
+      document.getElementById('thMercado1').innerText = m1;
+      document.getElementById('thMercado2').innerText = m2;
+      document.getElementById('thMercado3').innerText = m3;
+    }
+    const STORAGE_KEY_LINKS = STORAGE_KEY_MERCADOS + '_links';
+    function obterLinksMercados() {
+      return [1, 2, 3].map(i => ((document.getElementById('linkMercado' + i) || {}).value || '').trim());
+    }
+    function atualizarBotoesLinksMercados() {
+      [1, 2, 3].forEach(i => {
+        const inp = document.getElementById('linkMercado' + i);
+        const btn = document.getElementById('btnAbrirLink' + i);
+        if (!inp || !btn) return;
+        const val = inp.value.trim();
+        if (val && /^https?:\/\//i.test(val)) {
+          btn.href = val;
+          btn.classList.remove('hidden');
+          btn.classList.add('inline-flex');
+        } else {
+          btn.classList.add('hidden');
+          btn.classList.remove('inline-flex');
+        }
+      });
+    }
+    function salvarLinksMercados() {
+      try { localStorage.setItem(STORAGE_KEY_LINKS, JSON.stringify(obterLinksMercados())); } catch {}
+      atualizarBotoesLinksMercados();
+    }
+    function salvarNomesMercados() {
+      try { localStorage.setItem(STORAGE_KEY_MERCADOS, JSON.stringify(obterNomesMercados())); } catch {}
+      atualizarRotulosMercados();
+    }
+    function carregarItensMercado() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY_ITENS) || '[]'); } catch { return []; }
+    }
+    function salvarItensMercado(itens) {
+      try { localStorage.setItem(STORAGE_KEY_ITENS, JSON.stringify(itens)); } catch { alert('Não foi possível salvar no armazenamento local deste navegador.'); }
+      renderizarTabelaMercado();
+    }
+    function formatarBRL(v) {
+      return (!v || isNaN(v) || v <= 0) ? '—' : v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+    function parseValidPrice(raw) {
+      if (raw === '' || raw === null || raw === undefined) return 0;
+      let str = String(raw).trim();
+      if (str.includes(',') && str.includes('.')) {
+        str = str.replace(/\./g, '').replace(',', '.');
+      } else {
+        str = str.replace(',', '.');
+      }
+      const val = parseFloat(str);
+      return (!isNaN(val) && val > 0) ? Math.round(val * 100) / 100 : 0;
+    }
+    function adicionarProdutoMercado(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editItemId').value;
+      const nome = document.getElementById('prodNome').value.trim();
+      const qtd = Math.max(1, parseInt(document.getElementById('prodQtd').value, 10) || 1);
+      const p1 = parseValidPrice(document.getElementById('prodPreco1').value);
+      const p2 = parseValidPrice(document.getElementById('prodPreco2').value);
+      const p3 = parseValidPrice(document.getElementById('prodPreco3').value);
+      if (!nome || (p1 <= 0 && p2 <= 0 && p3 <= 0)) {
+        alert('Informe o nome do produto e pelo menos um preço maior que R$ 0,00.');
+        return;
+      }
+      let itens = carregarItensMercado();
+      if (editId) {
+        itens = itens.map(it => String(it.id) === String(editId) ? { ...it, nome, qtd, precos: [p1, p2, p3] } : it);
+        cancelarEdicaoMercado();
+        showToast('Produto atualizado com sucesso');
+      } else {
+        itens.push({ id: Date.now(), nome, qtd, precos: [p1, p2, p3] });
+        showToast('Produto adicionado à lista');
+      }
+      salvarItensMercado(itens);
+      ['prodNome', 'prodPreco1', 'prodPreco2', 'prodPreco3'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('prodQtd').value = '1';
+      document.getElementById('prodNome').focus();
+    }
+    function editarItemMercado(id) {
+      const item = carregarItensMercado().find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('prodNome').value = item.nome;
+      document.getElementById('prodQtd').value = item.qtd;
+      document.getElementById('prodPreco1').value = item.precos[0] > 0 ? item.precos[0].toFixed(2).replace('.', ',') : '';
+      document.getElementById('prodPreco2').value = item.precos[1] > 0 ? item.precos[1].toFixed(2).replace('.', ',') : '';
+      document.getElementById('prodPreco3').value = item.precos[2] > 0 ? item.precos[2].toFixed(2).replace('.', ',') : '';
+      document.getElementById('formTituloProduto').innerHTML = '<i class="fa-solid fa-pen mr-1.5"></i>Editando Produto';
+      document.getElementById('btnSubmitProduto').innerHTML = '<i class="fa-solid fa-check mr-1"></i>Salvar Alteração';
+      document.getElementById('btnCancelarEdicao').classList.remove('hidden');
+      document.getElementById('prodNome').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function cancelarEdicaoMercado() {
+      document.getElementById('editItemId').value = '';
+      ['prodNome', 'prodPreco1', 'prodPreco2', 'prodPreco3'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('prodQtd').value = '1';
+      document.getElementById('formTituloProduto').innerHTML = '<i class="fa-solid fa-plus-circle mr-1.5"></i>2. Adicionar Produto';
+      document.getElementById('btnSubmitProduto').innerHTML = '<i class="fa-solid fa-plus mr-1"></i>Incluir Produto';
+      document.getElementById('btnCancelarEdicao').classList.add('hidden');
+    }
+    function removerItemMercado(id) {
+      salvarItensMercado(carregarItensMercado().filter(i => i.id !== id));
+      document.getElementById('resultadoMelhorLista').classList.add('hidden');
+      showToast('Item removido');
+    }
+    function limparListaMercado() {
+      const itens = carregarItensMercado();
+      if (!itens.length) return;
+      if (!confirm('Tem certeza que deseja apagar todos os produtos cadastrados?')) return;
+      localStorage.removeItem(STORAGE_KEY_ITENS);
+      renderizarTabelaMercado();
+      document.getElementById('resultadoMelhorLista').classList.add('hidden');
+      showToast('Lista limpa');
+    }
+    function renderizarTabelaMercado() {
+      const tbody = document.getElementById('tabelaProdutosMercado');
+      const itens = carregarItensMercado();
+      document.getElementById('totalItensMercado').innerText = itens.length;
+      if (!itens.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-500">Nenhum produto cadastrado ainda.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = itens.map(item => {
+        const validos = item.precos.filter(p => p > 0);
+        const menor = validos.length ? Math.min(...validos) : 0;
+        const qtdEmpates = validos.filter(p => p === menor).length;
+        const cels = item.precos.map(p => {
+          const isBest = (p > 0 && p === menor && validos.length > 1);
+          const badge = isBest
+            ? `<span class="ml-1 inline-block text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${qtdEmpates > 1 ? 'Empate' : 'Menor'}</span>`
+            : '';
+          return `<td class="py-2 px-2 text-right whitespace-nowrap ${isBest ? 'text-emerald-400 font-bold' : 'text-slate-300'}">${formatarBRL(p)}${badge}</td>`;
+        }).join('');
+        return `<tr class="hover:bg-slate-800/40"><td class="py-2 px-2 font-medium text-white">${item.nome}</td><td class="py-2 px-2 text-center text-slate-400">${item.qtd}x</td>${cels}<td class="py-2 px-2 text-center whitespace-nowrap space-x-2"><button type="button" onclick="editarItemMercado(${item.id})" aria-label="Editar ${item.nome}" title="Editar" class="text-slate-400 hover:text-amber-400 cursor-pointer"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="removerItemMercado(${item.id})" aria-label="Excluir ${item.nome}" title="Excluir" class="text-slate-500 hover:text-rose-400 cursor-pointer"><i class="fa-solid fa-xmark"></i></button></td></tr>`;
+      }).join('');
+    }
+    function gerarListaMelhoresPrecos() {
+      const itens = carregarItensMercado();
+      if (!itens.length) { alert('Cadastre pelo menos um produto para comparar.'); return; }
+      const mercados = obterNomesMercados();
+      const grupos = { 0: [], 1: [], 2: [] };
+      const totaisPorMercado = [0, 0, 0];
+      const cotadosPorMercado = [0, 0, 0];
+      let totalOtimizado = 0, totalMaisCaro = 0;
+
+      itens.forEach(item => {
+        let melhorIdx = -1, menorPreco = Infinity, maiorPreco = 0;
+        item.precos.forEach((p, idx) => {
+          if (p > 0) {
+            totaisPorMercado[idx] += p * item.qtd;
+            cotadosPorMercado[idx] += 1;
+            if (p < menorPreco) { menorPreco = p; melhorIdx = idx; }
+            if (p > maiorPreco) maiorPreco = p;
+          }
+        });
+        if (melhorIdx !== -1) {
+          const subtotal = menorPreco * item.qtd;
+          totalOtimizado += subtotal;
+          totalMaisCaro += (maiorPreco * item.qtd);
+          const empates = item.precos
+            .map((p, idx) => (p === menorPreco && idx !== melhorIdx) ? mercados[idx] : null)
+            .filter(Boolean);
+          grupos[melhorIdx].push({ nome: item.nome, qtd: item.qtd, unitario: menorPreco, subtotal, empates });
+        }
+      });
+
+      const economia = Math.max(0, totalMaisCaro - totalOtimizado);
+      const mercadosUsados = [0, 1, 2].filter(idx => grupos[idx].length > 0).length;
+      let piorMercadoUnicoIdx = -1, piorMercadoUnicoTotal = 0;
+      [0, 1, 2].forEach(i => {
+        if (cotadosPorMercado[i] === itens.length && totaisPorMercado[i] > piorMercadoUnicoTotal) {
+          piorMercadoUnicoTotal = totaisPorMercado[i];
+          piorMercadoUnicoIdx = i;
+        }
+      });
+      const ecoVsMercadoUnico = (piorMercadoUnicoIdx !== -1 && piorMercadoUnicoTotal > totalOtimizado)
+        ? (piorMercadoUnicoTotal - totalOtimizado)
+        : 0;
+      let htmlRes = '', linhasZap = ['🛒 *LISTA INTELIGENTE DE SUPERMERCADO*'];
+
+      [0, 1, 2].forEach(idx => {
+        const listaM = grupos[idx];
+        if (!listaM.length) return;
+        const subM = listaM.reduce((a, x) => a + x.subtotal, 0);
+        linhasZap.push('', `🏪 *${mercados[idx].toUpperCase()}* (${formatarBRL(subM)})`);
+        const itensHtml = listaM.map(x => {
+          const empateTag = x.empates.length ? ` <span class="text-[10px] text-amber-300">(mesmo preço em ${x.empates.join(', ')})</span>` : '';
+          linhasZap.push(`• ${x.qtd}x ${x.nome} — ${formatarBRL(x.unitario)} un. (${formatarBRL(x.subtotal)})`);
+          return `<li class="flex flex-wrap justify-between gap-2 py-1.5 border-b border-slate-800/60 last:border-none"><span class="text-slate-200"><strong>${x.qtd}x</strong> ${x.nome}${empateTag}</span><span class="text-emerald-400 font-semibold">${formatarBRL(x.unitario)} un. (${formatarBRL(x.subtotal)})</span></li>`;
+        }).join('');
+        htmlRes += `<div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4"><div class="flex justify-between mb-2"><span class="font-bold text-emerald-400"><i class="fa-solid fa-store mr-1.5"></i>${mercados[idx]}</span><span class="text-xs font-bold text-emerald-300">Subtotal: ${formatarBRL(subM)}</span></div><ul class="text-xs">${itensHtml}</ul></div>`;
+      });
+
+      const resumoMercadosHtml = [0, 1, 2].filter(i => cotadosPorMercado[i] > 0).map(i => {
+        const completo = cotadosPorMercado[i] === itens.length;
+        const diff = completo ? (totaisPorMercado[i] - totalOtimizado) : 0;
+        const diffTag = (completo && diff > 0)
+          ? ` <span class="text-emerald-400 font-semibold text-[11px]">(economiza ${formatarBRL(diff)})</span>`
+          : '';
+        return `<div class="bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2.5 text-xs">
+          <span class="text-slate-400 block truncate">Tudo no ${mercados[i]} (${cotadosPorMercado[i]}/${itens.length})</span>
+          <strong class="text-slate-200 text-sm">${formatarBRL(totaisPorMercado[i])}</strong>${diffTag}
+        </div>`;
+      }).join('');
+
+      const avisoMulti = mercadosUsados > 1
+        ? `<p class="text-[11px] text-amber-300/90 mt-2"><i class="fa-solid fa-route mr-1"></i>Compra otimizada distribuída entre <strong>${mercadosUsados} mercados</strong> com base nos preços unitários informados.</p>`
+        : `<p class="text-[11px] text-slate-400 mt-2">Estimativa calculada com base nos preços unitários informados por você.</p>`;
+
+      linhasZap.push('', `💰 *Total Otimizado:* ${formatarBRL(totalOtimizado)}`);
+      [0, 1, 2].forEach(i => {
+        if (cotadosPorMercado[i] === itens.length && totaisPorMercado[i] > totalOtimizado) {
+          linhasZap.push(`📉 Economia vs. comprar tudo no ${mercados[i]}: *${formatarBRL(totaisPorMercado[i] - totalOtimizado)}*`);
+        }
+      });
+      linhasZap.push('', '📲 https://comparador-mercado-jm.vercel.app');
+      textoCompartilhamentoMercado = linhasZap.join('\n');
+
+      htmlRes += `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">${resumoMercadosHtml}</div>
+        <p class="text-[11px] text-slate-400 px-1">💡 O valor entre parênteses mostra quanto você economiza dividindo a compra nos melhores preços em vez de comprar tudo naquele mercado — <strong>assim você avalia na hora se o valor economizado compensa o tempo e o deslocamento entre os supermercados.</strong></p>
+        <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-medium text-slate-200">Total nos melhores preços (compra dividida):</span>
+            <span class="text-xl sm:text-2xl font-extrabold text-emerald-400">${formatarBRL(totalOtimizado)}</span>
+          </div>
+          ${avisoMulti}
+        </div>`;
+
+      document.getElementById('conteudoListaOtimizada').innerHTML = htmlRes;
+      document.getElementById('resultadoMelhorLista').classList.remove('hidden');
+      document.getElementById('resultadoMelhorLista').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    function copiarListaMercado() {
+      if (textoCompartilhamentoMercado) navigator.clipboard.writeText(textoCompartilhamentoMercado).then(() => showToast('Lista copiada para a área de transferência'));
+    }
+    async function compartilharListaWhatsApp() {
+      if (!textoCompartilhamentoMercado) return;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Lista Inteligente de Supermercado', text: textoCompartilhamentoMercado });
+          showToast('Lista compartilhada');
+          return;
+        } catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+      window.open('https://wa.me/?text=' + encodeURIComponent(textoCompartilhamentoMercado), '_blank');
+    }
+    function exportarBackupMercado() {
+      const payload = {
+        app: 'Comparador-Mercado',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        mercados: obterNomesMercados(),
+        linksMercados: obterLinksMercados(),
+        itens: carregarItensMercado()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'backup-lista-mercado-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('Backup JSON exportado');
+    }
+    function importarBackupMercado(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!data || data.app !== 'Comparador-Mercado' || !Array.isArray(data.itens)) throw new Error();
+          const atuais = carregarItensMercado();
+          if (atuais.length > 0 && !confirm('Isso substituirá os produtos atuais pelos do arquivo de backup. Deseja continuar?')) {
+            e.target.value = '';
+            return;
+          }
+          if (Array.isArray(data.mercados) && data.mercados.length === 3) {
+            localStorage.setItem(STORAGE_KEY_MERCADOS, JSON.stringify(data.mercados));
+            document.getElementById('nomeMercado1').value = data.mercados[0];
+            document.getElementById('nomeMercado2').value = data.mercados[1];
+            document.getElementById('nomeMercado3').value = data.mercados[2];
+            atualizarRotulosMercados();
+          }
+          if (Array.isArray(data.linksMercados) && data.linksMercados.length === 3) {
+            [1, 2, 3].forEach((n, idx) => { const el = document.getElementById('linkMercado' + n); if (el) el.value = data.linksMercados[idx] || ''; });
+            salvarLinksMercados();
+          }
+          salvarItensMercado(data.itens);
+          document.getElementById('resultadoMelhorLista').classList.add('hidden');
+          showToast('Backup restaurado com sucesso');
+        } catch {
+          alert('❌ Arquivo inválido ou incompatível. Selecione um backup oficial do Comparador de Mercado (.json).');
+        } finally { e.target.value = ''; }
+      };
+      reader.readAsText(file);
+    }
+
+    const legalDocs = {
+      lgpd: {
+        title: 'Conformidade com a LGPD',
+        body: '<p>Esta aplicação foi desenvolvida por <strong>João Marcos</strong> sob o princípio da minimização de dados. As listas de compras, nomes de mercados e preços informados permanecem armazenados exclusivamente no navegador do seu dispositivo, sem envio a banco de dados centralizado.</p><p>Para dúvidas relacionadas à privacidade, entre em contato pelo e-mail <strong>tecnologias@sisttech.com.br</strong>.</p>'
+      },
+      termos: {
+        title: 'Termos de Uso',
+        body: '<p>O <strong>Comparador de Preços de Mercado</strong> é um utilitário gratuito de organização pessoal. Os preços e quantidades são inseridos manualmente pelo usuário e os cálculos representam estimativas de apoio à decisão.</p><p>Código e interface protegidos por direitos autorais de <strong>João Marcos</strong>.</p>'
+      },
+      privacidade: {
+        title: 'Política de Privacidade',
+        body: '<p>Não exigimos cadastro, login, senha ou coleta de dados pessoais identificáveis. As listas criadas ficam salvas localmente no navegador deste dispositivo.</p><p>A infraestrutura de hospedagem estática (Vercel) pode registrar logs técnicos padrão de acesso (como endereço IP e cabeçalhos HTTP) estritamente para segurança e entrega da página.</p>'
+      },
+      cookies: {
+        title: 'Armazenamento Local e Cookies',
+        body: '<p>Este aplicativo utiliza o <strong>armazenamento local (<code>localStorage</code>)</strong> do navegador exclusivamente para preservar seus mercados e itens cadastrados entre visitas, sem uso de cookies próprios de rastreamento ou publicidade.</p><p><strong>Importante:</strong> como os dados ficam no navegador deste dispositivo, limpar os dados do site ou trocar de aparelho apagará a lista local — utilize o botão <strong>Salvar Backup</strong> regularmente para manter uma cópia de segurança em arquivo <code>.json</code>.</p>'
+      }
+    };
+    function openManualModal() {
+      const m = document.getElementById('manual-modal');
+      if (!m) return;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeManualModal() {
+      const m = document.getElementById('manual-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeManualModal(); closeLegalModal(); }
+    });
+    function openLegalModal(k) {
+      const d = legalDocs[k]; if (!d) return;
+      document.getElementById('legal-modal-title').innerText = d.title;
+      document.getElementById('legal-modal-body').innerHTML = d.body;
+      const m = document.getElementById('legal-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeLegalModal() {
+      const m = document.getElementById('legal-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const salvos = JSON.parse(localStorage.getItem(STORAGE_KEY_MERCADOS) || 'null');
+        if (Array.isArray(salvos) && salvos.length === 3) {
+          document.getElementById('nomeMercado1').value = salvos[0];
+          document.getElementById('nomeMercado2').value = salvos[1];
+          document.getElementById('nomeMercado3').value = salvos[2];
+        }
+      } catch {}
+      try {
+        const linksSalvos = JSON.parse(localStorage.getItem(STORAGE_KEY_LINKS) || 'null');
+        if (Array.isArray(linksSalvos) && linksSalvos.length === 3) {
+          [1, 2, 3].forEach((n, idx) => { const el = document.getElementById('linkMercado' + n); if (el) el.value = linksSalvos[idx] || ''; });
+        }
+      } catch {}
+      atualizarBotoesLinksMercados();
+      atualizarRotulosMercados();
+      renderizarTabelaMercado();
+    });
+  </script>
+
+  <div id="google_translate_element" style="position:fixed;left:-9999px;top:-9999px;"></div>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage: 'pt', includedLanguages: 'pt,en,es', autoDisplay: false }, 'google_translate_element');
+    }
+    function ltgGetRootDomain() {
+      var parts = location.hostname.split('.');
+      if (parts.length >= 3 && parts[parts.length - 1] === 'br') return '.' + parts.slice(-3).join('.');
+      if (parts.length >= 2) return '.' + parts.slice(-2).join('.');
+      return '';
+    }
+    function ltgUpdateLangButtons(lang) {
+      ['pt', 'en', 'es'].forEach(function(l) {
+        var btn = document.getElementById('ltg-lang-' + l);
+        if (!btn) return;
+        btn.className = (l === lang)
+          ? 'px-2 py-1 rounded-lg bg-amber-400 text-slate-950 transition cursor-pointer'
+          : 'px-2 py-1 rounded-lg text-slate-300 hover:text-white transition cursor-pointer';
+      });
+    }
+    function ltgSetLang(lang) {
+      localStorage.setItem('ltg_lang', lang);
+      ltgUpdateLangButtons(lang);
+      var rootDomain = ltgGetRootDomain();
+      if (lang === 'pt') {
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+        if (rootDomain) document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=' + rootDomain + '; path=/;';
+        var select = document.querySelector('.goog-te-combo');
+        if (select && select.value !== '') location.reload();
+        return;
+      }
+      var cookieVal = '/pt/' + lang;
+      document.cookie = 'googtrans=' + cookieVal + '; path=/;';
+      if (rootDomain) document.cookie = 'googtrans=' + cookieVal + '; domain=' + rootDomain + '; path=/;';
+      var select = document.querySelector('.goog-te-combo');
+      if (select) { select.value = lang; select.dispatchEvent(new Event('change')); } else { location.reload(); }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      var saved = 'pt';
+      if (document.cookie.indexOf('googtrans=/pt/en') !== -1) saved = 'en';
+      if (document.cookie.indexOf('googtrans=/pt/es') !== -1) saved = 'es';
+      ltgUpdateLangButtons(saved);
+    });
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
