@@ -475,7 +475,7 @@
         const completo = cotadosPorMercado[i] === itens.length;
         const diff = completo ? (totaisPorMercado[i] - totalOtimizado) : 0;
         const diffTag = (completo && diff > 0)
-          ? ` <span class="text-emerald-400 font-semibold text-[11px]">(- ${formatarBRL(diff)})</span>`
+          ? ` <span class="text-emerald-400 font-semibold text-[11px]">(economiza ${formatarBRL(diff)})</span>`
           : '';
         return `<div class="bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2.5 text-xs">
           <span class="text-slate-400 block truncate">Tudo no ${mercados[i]} (${cotadosPorMercado[i]}/${itens.length})</span>
@@ -498,6 +498,7 @@
 
       htmlRes += `
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">${resumoMercadosHtml}</div>
+        <p class="text-[11px] text-slate-400 px-1">💡 O valor entre parênteses mostra quanto você economiza dividindo a compra nos melhores preços em vez de comprar tudo naquele mercado.</p>
         <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs sm:text-sm font-medium text-slate-200">Total nos melhores preços (compra dividida):</span>
