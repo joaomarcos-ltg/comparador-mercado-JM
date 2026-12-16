@@ -53,10 +53,28 @@
     <!-- 1. Nomes dos 3 Mercados -->
     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg">
       <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3"><i class="fa-solid fa-store mr-1.5"></i>1. Nomes dos 3 Mercados</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
-        <input type="text" id="nomeMercado1" value="Mercado 1" aria-label="Nome do Mercado 1" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
-        <input type="text" id="nomeMercado2" value="Mercado 2" aria-label="Nome do Mercado 2" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
-        <input type="text" id="nomeMercado3" value="Mercado 3" aria-label="Nome do Mercado 3" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="space-y-1.5">
+          <input type="text" id="nomeMercado1" value="Mercado 1" aria-label="Nome do Mercado 1" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+          <div class="flex items-center gap-1.5">
+            <input type="url" id="linkMercado1" placeholder="Link do encarte/ofertas (opcional)" aria-label="Link de ofertas do Mercado 1" oninput="salvarLinksMercados()" class="w-full bg-slate-950/60 border border-slate-800 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-300 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60">
+            <a id="btnAbrirLink1" href="#" target="_blank" rel="noopener noreferrer" title="Abrir encarte/site" class="hidden shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-[11px] font-semibold"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <input type="text" id="nomeMercado2" value="Mercado 2" aria-label="Nome do Mercado 2" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+          <div class="flex items-center gap-1.5">
+            <input type="url" id="linkMercado2" placeholder="Link do encarte/ofertas (opcional)" aria-label="Link de ofertas do Mercado 2" oninput="salvarLinksMercados()" class="w-full bg-slate-950/60 border border-slate-800 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-300 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60">
+            <a id="btnAbrirLink2" href="#" target="_blank" rel="noopener noreferrer" title="Abrir encarte/site" class="hidden shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-[11px] font-semibold"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <input type="text" id="nomeMercado3" value="Mercado 3" aria-label="Nome do Mercado 3" oninput="salvarNomesMercados()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+          <div class="flex items-center gap-1.5">
+            <input type="url" id="linkMercado3" placeholder="Link do encarte/ofertas (opcional)" aria-label="Link de ofertas do Mercado 3" oninput="salvarLinksMercados()" class="w-full bg-slate-950/60 border border-slate-800 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-300 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60">
+            <a id="btnAbrirLink3" href="#" target="_blank" rel="noopener noreferrer" title="Abrir encarte/site" class="hidden shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-[11px] font-semibold"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -196,7 +214,7 @@
       <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
         <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
           <h4 class="font-bold text-emerald-400 text-xs uppercase tracking-wider">1. Nomeie os Supermercados</h4>
-          <p class="text-xs text-slate-300">No primeiro bloco, digite o nome de até <strong>3 mercados</strong> que deseja comparar (ex.: Atacadão, São Judas, Mercado Central). Os títulos da tabela e dos campos atualizam automaticamente.</p>
+          <p class="text-xs text-slate-300">No primeiro bloco, digite o nome de até <strong>3 mercados</strong> que deseja comparar (ex.: Atacadão, São Judas, Mercado Central). Os títulos da tabela e dos campos atualizam automaticamente. Se desejar, cole também o <strong>link do encarte ou site de ofertas</strong> de cada mercado para abrir rapidamente em outra aba enquanto consulta os preços.</p>
         </div>
 
         <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
@@ -207,7 +225,7 @@
 
         <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
           <h4 class="font-bold text-amber-400 text-xs uppercase tracking-wider">3. Gere a Lista Inteligente & Compartilhe</h4>
-          <p class="text-xs text-slate-300">Clique em <strong>Gerar Lista dos Melhores Preços</strong> para separar automaticamente o que comprar em cada mercado, ver o total por estabelecimento, a economia estimada e enviar a lista formatada direto no WhatsApp.</p>
+          <p class="text-xs text-slate-300">Clique em <strong>Gerar Lista dos Melhores Preços</strong> para separar automaticamente o que comprar em cada mercado, ver o total por estabelecimento, a <strong>economia máxima estimada</strong> (soma da diferença entre o maior e o menor preço de cada item) e enviar a lista formatada direto no WhatsApp.</p>
         </div>
 
         <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
@@ -268,6 +286,30 @@
       document.getElementById('thMercado1').innerText = m1;
       document.getElementById('thMercado2').innerText = m2;
       document.getElementById('thMercado3').innerText = m3;
+    }
+    const STORAGE_KEY_LINKS = STORAGE_KEY_MERCADOS + '_links';
+    function obterLinksMercados() {
+      return [1, 2, 3].map(i => ((document.getElementById('linkMercado' + i) || {}).value || '').trim());
+    }
+    function atualizarBotoesLinksMercados() {
+      [1, 2, 3].forEach(i => {
+        const inp = document.getElementById('linkMercado' + i);
+        const btn = document.getElementById('btnAbrirLink' + i);
+        if (!inp || !btn) return;
+        const val = inp.value.trim();
+        if (val && /^https?:\/\//i.test(val)) {
+          btn.href = val;
+          btn.classList.remove('hidden');
+          btn.classList.add('inline-flex');
+        } else {
+          btn.classList.add('hidden');
+          btn.classList.remove('inline-flex');
+        }
+      });
+    }
+    function salvarLinksMercados() {
+      try { localStorage.setItem(STORAGE_KEY_LINKS, JSON.stringify(obterLinksMercados())); } catch {}
+      atualizarBotoesLinksMercados();
     }
     function salvarNomesMercados() {
       try { localStorage.setItem(STORAGE_KEY_MERCADOS, JSON.stringify(obterNomesMercados())); } catch {}
@@ -437,7 +479,7 @@
         <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4">
           <div class="flex flex-wrap justify-between gap-3">
             <div><span class="text-xs text-slate-300 block">Total nos melhores preços:</span><span class="text-xl font-extrabold text-white">${formatarBRL(totalOtimizado)}</span></div>
-            ${economia > 0 ? `<div class="text-right"><span class="text-xs text-emerald-300 block">Economia estimada vs. maior preço:</span><span class="text-lg font-extrabold text-emerald-400">-${formatarBRL(economia)}</span></div>` : ''}
+            ${economia > 0 ? `<div class="text-left sm:text-right max-w-xs"><span class="text-xs text-emerald-300 block">Economia máxima estimada:</span><span class="text-lg font-extrabold text-emerald-400 block">-${formatarBRL(economia)}</span><span class="text-[10px] text-slate-400 leading-snug block mt-0.5">Soma da diferença entre o maior e o menor preço de cada item (${formatarBRL(totalMaisCaro)} no pior cenário vs. ${formatarBRL(totalOtimizado)}).</span></div>` : ''}
           </div>
           ${avisoMulti}
         </div>`;
@@ -466,6 +508,7 @@
         version: 1,
         exportedAt: new Date().toISOString(),
         mercados: obterNomesMercados(),
+        linksMercados: obterLinksMercados(),
         itens: carregarItensMercado()
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -496,6 +539,10 @@
             document.getElementById('nomeMercado2').value = data.mercados[1];
             document.getElementById('nomeMercado3').value = data.mercados[2];
             atualizarRotulosMercados();
+          }
+          if (Array.isArray(data.linksMercados) && data.linksMercados.length === 3) {
+            [1, 2, 3].forEach((n, idx) => { const el = document.getElementById('linkMercado' + n); if (el) el.value = data.linksMercados[idx] || ''; });
+            salvarLinksMercados();
           }
           salvarItensMercado(data.itens);
           document.getElementById('resultadoMelhorLista').classList.add('hidden');
@@ -559,6 +606,13 @@
           document.getElementById('nomeMercado3').value = salvos[2];
         }
       } catch {}
+      try {
+        const linksSalvos = JSON.parse(localStorage.getItem(STORAGE_KEY_LINKS) || 'null');
+        if (Array.isArray(linksSalvos) && linksSalvos.length === 3) {
+          [1, 2, 3].forEach((n, idx) => { const el = document.getElementById('linkMercado' + n); if (el) el.value = linksSalvos[idx] || ''; });
+        }
+      } catch {}
+      atualizarBotoesLinksMercados();
       atualizarRotulosMercados();
       renderizarTabelaMercado();
     });
