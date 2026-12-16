@@ -446,6 +446,16 @@
 
       const economia = Math.max(0, totalMaisCaro - totalOtimizado);
       const mercadosUsados = [0, 1, 2].filter(idx => grupos[idx].length > 0).length;
+      let piorMercadoUnicoIdx = -1, piorMercadoUnicoTotal = 0;
+      [0, 1, 2].forEach(i => {
+        if (cotadosPorMercado[i] === itens.length && totaisPorMercado[i] > piorMercadoUnicoTotal) {
+          piorMercadoUnicoTotal = totaisPorMercado[i];
+          piorMercadoUnicoIdx = i;
+        }
+      });
+      const ecoVsMercadoUnico = (piorMercadoUnicoIdx !== -1 && piorMercadoUnicoTotal > totalOtimizado)
+        ? (piorMercadoUnicoTotal - totalOtimizado)
+        : 0;
       let htmlRes = '', linhasZap = ['🛒 *LISTA INTELIGENTE DE SUPERMERCADO*'];
 
       [0, 1, 2].forEach(idx => {
@@ -479,7 +489,13 @@
         <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4">
           <div class="flex flex-wrap justify-between gap-3">
             <div><span class="text-xs text-slate-300 block">Total nos melhores preços:</span><span class="text-xl font-extrabold text-white">${formatarBRL(totalOtimizado)}</span></div>
-            ${economia > 0 ? `<div class="text-left sm:text-right max-w-xs"><span class="text-xs text-emerald-300 block">Economia máxima estimada:</span><span class="text-lg font-extrabold text-emerald-400 block">-${formatarBRL(economia)}</span><span class="text-[10px] text-slate-400 leading-snug block mt-0.5">Soma da diferença entre o maior e o menor preço de cada item (${formatarBRL(totalMaisCaro)} no pior cenário vs. ${formatarBRL(totalOtimizado)}).</span></div>` : ''}
+            ${economia > 0 ? `<div class="text-left sm:text-right max-w-sm">
+              <span class="text-xs text-emerald-300 block">Economia de até:</span>
+              <span class="text-lg font-extrabold text-emerald-400 block">-${formatarBRL(economia)}</span>
+              <span class="text-[10px] text-slate-400 leading-snug block mt-0.5">
+                Soma da diferença entre o maior e o menor preço de cada item (${formatarBRL(totalMaisCaro)} vs. ${formatarBRL(totalOtimizado)})${ecoVsMercadoUnico > 0 ? `, ou <strong>-${formatarBRL(ecoVsMercadoUnico)}</strong> comparado a comprar tudo no ${mercados[piorMercadoUnicoIdx]} (${formatarBRL(piorMercadoUnicoTotal)})` : ''}.
+              </span>
+            </div>` : ''}
           </div>
           ${avisoMulti}
         </div>`;
