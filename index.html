@@ -225,7 +225,7 @@
 
         <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
           <h4 class="font-bold text-amber-400 text-xs uppercase tracking-wider">3. Gere a Lista Inteligente & Compartilhe</h4>
-          <p class="text-xs text-slate-300">Clique em <strong>Gerar Lista dos Melhores Preços</strong> para separar automaticamente o que comprar em cada mercado, ver o total por estabelecimento, a <strong>economia máxima estimada</strong> (soma da diferença entre o maior e o menor preço de cada item) e enviar a lista formatada direto no WhatsApp.</p>
+          <p class="text-xs text-slate-300">Clique em <strong>Gerar Lista dos Melhores Preços</strong> para separar automaticamente o que comprar em cada mercado, ver o subtotal de cada mercado, a diferença de economia em relação a comprar tudo em um único estabelecimento e enviar a lista formatada direto no WhatsApp.</p>
         </div>
 
         <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
@@ -471,31 +471,37 @@
         htmlRes += `<div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4"><div class="flex justify-between mb-2"><span class="font-bold text-emerald-400"><i class="fa-solid fa-store mr-1.5"></i>${mercados[idx]}</span><span class="text-xs font-bold text-emerald-300">Subtotal: ${formatarBRL(subM)}</span></div><ul class="text-xs">${itensHtml}</ul></div>`;
       });
 
-      const resumoMercadosHtml = [0, 1, 2].filter(i => cotadosPorMercado[i] > 0).map(i =>
-        `<div class="bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2 text-xs"><span class="text-slate-400 block truncate">${mercados[i]} (${cotadosPorMercado[i]}/${itens.length} itens)</span><strong class="text-slate-200">${formatarBRL(totaisPorMercado[i])}</strong></div>`
-      ).join('');
+      const resumoMercadosHtml = [0, 1, 2].filter(i => cotadosPorMercado[i] > 0).map(i => {
+        const completo = cotadosPorMercado[i] === itens.length;
+        const diff = completo ? (totaisPorMercado[i] - totalOtimizado) : 0;
+        const diffTag = (completo && diff > 0)
+          ? ` <span class="text-emerald-400 font-semibold text-[11px]">(- ${formatarBRL(diff)})</span>`
+          : '';
+        return `<div class="bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2.5 text-xs">
+          <span class="text-slate-400 block truncate">Tudo no ${mercados[i]} (${cotadosPorMercado[i]}/${itens.length})</span>
+          <strong class="text-slate-200 text-sm">${formatarBRL(totaisPorMercado[i])}</strong>${diffTag}
+        </div>`;
+      }).join('');
 
       const avisoMulti = mercadosUsados > 1
         ? `<p class="text-[11px] text-amber-300/90 mt-2"><i class="fa-solid fa-route mr-1"></i>Para atingir a economia máxima estimada, a compra está distribuída entre <strong>${mercadosUsados} mercados</strong> (estimativa baseada nos preços informados, sem considerar deslocamento).</p>`
         : `<p class="text-[11px] text-slate-400 mt-2">Estimativa calculada com base nos preços unitários informados por você.</p>`;
 
       linhasZap.push('', `💰 *Total Otimizado:* ${formatarBRL(totalOtimizado)}`);
-      if (economia > 0) linhasZap.push(`🎉 *Economia Estimada:* ${formatarBRL(economia)}`);
+      [0, 1, 2].forEach(i => {
+        if (cotadosPorMercado[i] === itens.length && totaisPorMercado[i] > totalOtimizado) {
+          linhasZap.push(`📉 Economia vs. comprar tudo no ${mercados[i]}: *${formatarBRL(totaisPorMercado[i] - totalOtimizado)}*`);
+        }
+      });
       linhasZap.push('', '📲 https://comparador-mercado-jm.vercel.app');
       textoCompartilhamentoMercado = linhasZap.join('\n');
 
       htmlRes += `
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">${resumoMercadosHtml}</div>
         <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4">
-          <div class="flex flex-wrap justify-between gap-3">
-            <div><span class="text-xs text-slate-300 block">Total nos melhores preços:</span><span class="text-xl font-extrabold text-white">${formatarBRL(totalOtimizado)}</span></div>
-            ${economia > 0 ? `<div class="text-left sm:text-right max-w-sm">
-              <span class="text-xs text-emerald-300 block">Economia de até:</span>
-              <span class="text-lg font-extrabold text-emerald-400 block">-${formatarBRL(economia)}</span>
-              <span class="text-[10px] text-slate-400 leading-snug block mt-0.5">
-                Soma da diferença entre o maior e o menor preço de cada item (${formatarBRL(totalMaisCaro)} vs. ${formatarBRL(totalOtimizado)})${ecoVsMercadoUnico > 0 ? `, ou <strong>-${formatarBRL(ecoVsMercadoUnico)}</strong> comparado a comprar tudo no ${mercados[piorMercadoUnicoIdx]} (${formatarBRL(piorMercadoUnicoTotal)})` : ''}.
-              </span>
-            </div>` : ''}
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-medium text-slate-200">Total nos melhores preços (compra dividida):</span>
+            <span class="text-xl sm:text-2xl font-extrabold text-emerald-400">${formatarBRL(totalOtimizado)}</span>
           </div>
           ${avisoMulti}
         </div>`;
